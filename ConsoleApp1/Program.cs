@@ -6,17 +6,23 @@ namespace lab2;
 class Program
 {
     static int maxElements = 10;
-    static int Input()
+    static int ReadInt()
     {
-        int choice;
-        Console.Write("Выберите пункт из меню выше: ");
-        while((!int.TryParse(Console.ReadLine(), out choice)))
+        int num;
+        while(!int.TryParse(Console.ReadLine(), out num))
         {
-            Console.Clear();
-            Console.WriteLine("Ошибка формата! Введите число!");
-            Menu();
+            Console.WriteLine("Введите целое число!");
         }
-        return choice;
+        return num;
+    }
+    static double ReadDouble()
+    {
+        double val;
+        while(!double.TryParse(Console.ReadLine(), out val))
+        {
+            Console.WriteLine("Введите вещественное число!");
+        }
+        return val;
     }
     static bool Menu()
     {
@@ -28,14 +34,18 @@ class Program
         Console.WriteLine("[ ] 4. Убить программу (выйти)");
         Console.WriteLine("[ ] 5. Простой математический тест");
 
-        switch (Input())
+        switch (ReadInt())
         {
             case 1: Game(); break;
             case 2: Info(); break;
             case 3: ArrSort(); break;
             case 4: return Exit();
             case 5: MathTest(); break;
-            default: Console. Clear(); Console.WriteLine("Введите число из списка!"); return false;
+            default: 
+            Console. Clear();
+            Console.WriteLine("Введите число из списка!");
+            Menu();
+            return false;
         }
         return false;
     }
@@ -50,20 +60,14 @@ class Program
             a;
 
         Console.Write("Введите число a = ");
-        while (!double.TryParse(Console.ReadLine(), out a))
-        {
-            Console.WriteLine("Введите вещественное число!");
-        }
+        a = ReadDouble();
 
         bool validB = false;
 
         while (!validB)
         {
             Console.Write("Введите число b = ");
-            while (!double.TryParse(Console.ReadLine(), out b))
-            {
-                Console.WriteLine("Введите вещественное число!");
-            }
+            b = ReadDouble();
             if (Math.Cos(b) >= 0)
             {
                 validB = true;
